@@ -1,4 +1,5 @@
 // Paste the shop's real Google reviews here, word for word. Each one becomes a book cover.
+// While the list is empty, the shelf shows four covers about the shop's score and how to leave a review.
 // Example: { name: 'First name', stars: 5, text: 'What they wrote.' },
 export const REVIEWS = [];
 

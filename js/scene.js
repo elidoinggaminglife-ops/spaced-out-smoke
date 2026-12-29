@@ -102,7 +102,7 @@ export async function createStage(canvas, base = 'images/') {
       return g;
     });
     // x, y, depth, size; then x, y on tall screens. Kept away from the words.
-    const at = [[-0.56, 0.36, -2, 1.05, -0.56, 0.44], [0.55, -0.42, 1, 0.9, 0.6, -0.4], [-0.46, -0.52, 2, 0.6, -0.6, -0.5], [0.13, 0.5, -6, 0.85, -0.1, 0.49], [0.13, 0.19, -9, 0.4, 0.42, 0.33], [0.42, 0.13, -12, 0.7, 0.5, 0.2], [0.02, -0.5, -8, 0.5, -0.5, -0.12], [0.56, 0.44, -14, 1.2, 0.56, 0.5], [-0.05, -0.56, -3, 0.42, 0.1, -0.56], [0.24, 0.12, -10, 0.45, -0.36, 0.37], [-0.55, 0.02, -16, 0.7, -0.56, 0.1], [0.5, -0.04, -5, 0.3, 0.55, 0.05]];
+    const at = [[-0.56, 0.36, -2, 1.05, -0.74, 0.46], [0.55, -0.42, 1, 0.9, 0.6, -0.4], [-0.46, -0.52, 2, 0.6, -0.6, -0.5], [0.13, 0.5, -6, 0.85, 0.24, 0.5], [0.13, 0.19, -9, 0.4, 0.42, 0.33], [0.42, 0.13, -12, 0.7, 0.5, 0.2], [0.02, -0.5, -8, 0.5, -0.5, -0.12], [0.56, 0.44, -14, 1.2, 0.56, 0.5], [-0.05, -0.56, -3, 0.42, 0.1, -0.56], [0.24, 0.12, -10, 0.45, -0.36, 0.37], [-0.55, 0.02, -16, 0.7, -0.56, 0.1], [0.5, -0.04, -5, 0.3, 0.55, 0.05]];
     at.forEach((a, i) => { const m = new T.Mesh(shapes[i % 3], mats[i % 3]); m.userData = { a, s: 0.05 + (i % 4) * 0.04 }; rocks.add(m); });
   }
 
@@ -165,7 +165,7 @@ export async function createStage(canvas, base = 'images/') {
   const POSES = {
     wide: {
       gate: P(0.2, -0.02, 2, -0.95, 0.12, 0.25, 0.92, 0.35), pull: P(0.23, 0.02, 0.6, -0.85, 0.24, 0.1, 0.9, 1), by: P(-0.05, 0.02, 15.5, -1.35, 0.02, -0.7, 1.05, 1),
-      t: [P(0.255, -0.25, 2.4, -0.95, 0.16, 0.32, 0.62, 0.7), P(0, -0.1, 1, 1.5, 0.05, 0.6, 0.6, 1), P(0.3, 0.29, -3, PI - 0.35, 0.1, 0.1, 0.52, 0.7), P(0, -0.08, 0, 1.45, 0.08, -0.6, 0.6, 1), P(0.02, -0.3, 2.6, -0.42, 0.12, 0.3, 0.56, 0.6), P(0.1, 0.12, -1, -0.25, PI / 2 - 0.12, 0.4, 0.6, 1), P(0.27, 0, 0, -0.35, PI / 2, 0.35, 0.86, 0)],
+      t: [P(0.255, -0.25, 2.4, -0.95, 0.16, 0.32, 0.62, 0.7), P(0, -0.1, 1, 1.5, 0.05, 0.6, 0.6, 1), P(0.3, 0.29, -3, PI - 0.35, 0.1, 0.1, 0.52, 0.7), P(0, -0.08, 0, 1.45, 0.08, -0.6, 0.6, 1), P(0.1, -0.31, 1.6, -0.42, 0.12, 0.3, 0.42, 0.6), P(0.1, 0.12, -1, -0.25, PI / 2 - 0.12, 0.4, 0.6, 1), P(0.27, 0, 0, -0.35, PI / 2, 0.35, 0.86, 0)],
     },
     tall: {
       gate: P(0.02, 0.2, 0, -0.62, 0.22, 0.25, 0.62, 0.35), pull: P(0.05, 0.22, -1, -0.55, 0.35, 0.1, 0.6, 1), by: P(-0.05, 0.02, 15.5, -1.35, 0.02, -0.7, 0.8, 1),
@@ -214,6 +214,7 @@ export async function createStage(canvas, base = 'images/') {
       if (k < 0.2) mix(P0.gate, P0.pull, ss(0, 0.2, k)); else if (k < 0.5) mix(P0.pull, P0.by, Math.pow((k - 0.2) / 0.28, 2.6)); else { const h = P0.t[0]; mix({ ...h, x: h.x + 0.95, y: h.y + 0.75, z: -30, e: 1 }, h, 1 - Math.pow(1 - ss(0.52, 1, k), 2)); }
       if (k < 0.2 && arrive < 1) { const e = 1 - Math.pow(1 - arrive, 3); now.p.x = lerp(W * 0.1, now.p.x, e); now.p.y = lerp(H * 1.1, now.p.y, e); now.p.z = lerp(-46, now.p.z, e); now.e = lerp(1, now.e, e); }
     } else { const ks = P0.t, j = Math.min(5, Math.floor(t * 2)); mix(ks[j], ks[j + 1], ss(0, 1, t * 2 - j)); }
+    if (!inI && i === 1) now.p.z -= 30 * bell(0.08, 0.5, 0.92, f); // it flies away into the cloud, then back out
     const landing = !inI && i === 2, rise = landing ? ss(0.45, 1, f) : 0;
     if (landing && f > 0.5) { const s = now.s, gy = GROUND() + (0.24 + (0.86 + 2 + 0.035) * s) ; const e = ss(0.5, 1, f); now.p.y = lerp(now.p.y, gy, e * e); now.e = f > 0.985 ? 0 : lerp(1, 0.75, e); }
     const bob = still ? 0 : (1 - rise) * (inI && k > 0.2 ? 0 : 1); now.p.y += Math.sin(time * 1.1) * 0.09 * bob; now.p.x += Math.sin(time * 0.7) * 0.06 * bob;
@@ -271,7 +272,7 @@ export async function createStage(canvas, base = 'images/') {
         for (const s of seeds) { const z = -34 + (q * 2.1 - s.d * 1.05) * 52; if (z < -34 || z > 12.6) continue; const dp = lerp(1, (CZ - z) / CZ, 0.72), nr = ss(12.6, 5, z), fr = ss(-34, -22, z), open = ss(0.5, 1, q); list.push({ x: s.x * (W * 0.62 + open * m * 0.6) * dp, y: s.y * (H * 0.62 + open * m * 0.6) * dp, z, s: (6.6 + 2.4 * s.w) * (0.45 + 0.55 * dp) * Math.max(0.8, m / 14), r: s.r + time * s.w * 0.15, v: s.v, o: nr * fr, h: 0 }); } } }
       else if (i === 2) { const q = (f - 0.08) / 0.8; if (q > 0 && q < 1) for (const s of seeds) { const yy = -1.25 + (q * 2.5 - s.d * 1.1) * 1.8; if (yy < -1.2 || yy > 1.2) continue; list.push({ x: s.x * W * 0.95, y: yy * H, z: -4 + s.w * 12, s: 6 + 3 * s.w, r: s.r, v: s.v, o: 0.92 * bell(0, 0.5, 1, q) , h: 0 }); } }
     }
-    if (ve > 0.75) ship.visible = glow.visible = false; // lost in the cloud
+    if (ve > 0.6) ship.visible = glow.visible = false; // lost in the cloud
     wall.draw(list); veilU.a.value = ve * 0.97; veil.visible = ve > 0.002; col(veilU.c.value, a, b, swap, 'lit'); if (inI) veilU.c.value.lerpVectors(WORLDS[0].lit, WORLDS[0].shade, 0.12);
 
     // standing clouds at the foot of the about world

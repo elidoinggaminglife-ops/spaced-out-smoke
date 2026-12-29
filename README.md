@@ -14,7 +14,7 @@ One-page website: age check, rocket launch, then Home, Google reviews, About, an
 
 ## Before it goes live
 
-- Paste in real Google reviews, word for word.
+- Paste in real Google reviews, word for word. Until then the shelf shows four covers with the Google score and links.
 - Confirm the hours, the product list and the About text with the shop.
 - Get the shop's OK to use the photo, which came from their Google Maps listing.
 - Remove the `noindex` line in `index.html` so Google can list the site.

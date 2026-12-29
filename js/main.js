@@ -15,19 +15,29 @@ const saved = { get: (k) => { try { return localStorage.getItem(k); } catch { re
     ([, , a, b, c]) => `<circle cx="84" cy="64" r="40" fill="${b}"/><circle cx="102" cy="54" r="34" fill="#0b4a4a"/><path d="M0 120h300v80H0z" fill="${a}"/>${Array.from({ length: 4 }, (_, r) => Array.from({ length: 12 }, (_, i) => { const y = [120, 132, 150, 174], h = [12, 18, 24, 26], k = (q) => 1 + (q - 120) / 34, x = (n, q) => 150 + (n - 6) * 26 * k(q); return (i + r) % 2 ? '' : `<path d="M${x(i, y[r])} ${y[r]}H${x(i + 1, y[r])}L${x(i + 1, y[r] + h[r])} ${y[r] + h[r]}H${x(i, y[r] + h[r])}z" fill="${c}"/>`; }).join('')).join('')}`,
     ([bg, , a, b, c]) => `${[0, 1, 2, 3].map((i) => `<path d="M${-20 + i * 24} 200V${120 + i * 8}a${120 - i * 22} ${96 - i * 18} 0 0 1 ${240 - i * 44} 0V200z" fill="${[c, b, a, bg][i]}"/>`).join('')}<circle cx="262" cy="42" r="17" fill="${b}"/>`,
   ];
-  const list = REVIEWS.length ? REVIEWS : Array.from({ length: 5 }, () => null);
-  $('#covers').append(...list.map((r, i) => {
-    const li = document.createElement('li'), k = inks[i % 5]; li.className = 'cover' + (r && r.text.length > 170 ? ' long' : ''); li.style.setProperty('--b', k[0]); li.style.setProperty('--f', k[1]);
+  const near = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
+  const shelf = [
+    ...(RATING ? [{ big: `${RATING.score} stars`, small: 'Our score on Google.', stars: RATING.score }, { big: `${RATING.count} reviews`, small: 'And counting.' }] : []),
+    { big: 'Been in?', small: `${near} here to write the next one.`, href: 'https://search.google.com/local/writereview?placeid=ChIJ03o_3pYTAIkRvzHZuLkLRjM' },
+    { big: 'Never been?', small: 'Come see for yourself.', href: '#visit' },
+  ];
+  if (REVIEWS.length) $('#covers').append(...REVIEWS.map((r, i) => {
+    const li = document.createElement('li'), k = inks[i % 5]; li.className = 'cover' + (r.text.length > 170 ? ' long' : ''); li.style.setProperty('--b', k[0]); li.style.setProperty('--f', k[1]);
     li.innerHTML = `<div class="stars" role="img"></div><blockquote></blockquote><cite></cite><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art[i % 5](k)}</svg>`;
-    const n = r ? Math.round(r.stars) : 0, st = li.querySelector('.stars'); st.textContent = '★'.repeat(n) + '☆'.repeat(5 - n); st.setAttribute('aria-label', r ? `${n} out of 5 stars` : 'Star rating goes here'); st.style.color = k[2];
-    li.querySelector('blockquote').textContent = r ? r.text : 'A real Google review goes here'; li.querySelector('cite').textContent = r ? r.name : 'Reviewer’s name'; return li;
+    const n = Math.round(r.stars), st = li.querySelector('.stars'); st.textContent = '★'.repeat(n) + '☆'.repeat(5 - n); st.setAttribute('aria-label', `${n} out of 5 stars`); st.style.color = k[2];
+    li.querySelector('blockquote').textContent = r.text; li.querySelector('cite').textContent = r.name; return li;
   }));
-  if (!REVIEWS.length) $('#score').textContent = 'See what people say about us on Google.';
-  if (RATING) $('#score').textContent = `${RATING.score} stars from ${RATING.count} reviews on Google.`;
+  else $('#covers').append(...shelf.map((c, i) => {
+    const li = document.createElement('li'), k = inks[i], at = i % 5; li.className = 'cover own'; li.style.setProperty('--b', k[0]); li.style.setProperty('--f', k[1]); li.style.setProperty('--s', k[2]);
+    const out = c.href && c.href[0] !== '#' ? ' target="_blank" rel="noopener"' : '';
+    li.innerHTML = `${c.stars ? `<div class="stars" style="--n:${c.stars / 5}" aria-hidden="true">★★★★★</div>` : ''}<strong>${c.big}</strong>${c.href ? `<a href="${c.href}"${out}>${c.small}</a>` : `<p>${c.small}</p>`}<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art[at](k)}</svg>`; return li;
+  }));
+  if (!REVIEWS.length) $('#score').textContent = 'Every review lives on Google. Here’s the short version.';
+  else if (RATING) $('#score').textContent = `${RATING.score} stars from ${RATING.count} reviews on Google.`;
   const box = $('#covers'), step = (d) => { const c = box.children, w = c[1].offsetLeft - c[0].offsetLeft; box.scrollTo({ left: (Math.round(box.scrollLeft / w) + d) * w, behavior: calm ? 'auto' : 'smooth' }); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   box.onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } };
-  const ends = () => { $('#prev').disabled = box.scrollLeft < 8; $('#next').disabled = box.scrollLeft > box.scrollWidth - box.clientWidth - 8; }; box.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+  const ends = () => { $('#prev').disabled = box.scrollLeft < 8; $('#next').disabled = box.scrollLeft > box.scrollWidth - box.clientWidth - 8; $('.arrows').hidden = box.scrollWidth - box.clientWidth < 8; }; box.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
 }
 $('.port').style.setProperty('--bolts', Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return `radial-gradient(circle at ${50 + 46.6 * Math.cos(a)}% ${50 + 46.6 * Math.sin(a)}%,#7a6238 0 1%,#fff3d8 1.1% 1.35%,transparent 1.5%)`; }).join());
 
@@ -43,7 +53,8 @@ const fit = () => stage?.lay(Math.min(0.8, ins[0].firstElementChild.offsetTop / 
 function place() {
   const y = scrollY; let i = 0; while (i < 3 && y >= stops[i + 1][0]) i++;
   const f = i < 3 ? Math.min(1, Math.max(0, (y - stops[i][1]) / Math.max(1, stops[i + 1][0] - stops[i][1]))) : 0;
-  t = i + f; if (stage) stage.inner = Math.max(0, Math.min(y, stops[i][1]) - stops[i][0]); const near = Math.round(t); root.style.setProperty('--t', calm ? near : t);
+  const deep = Math.max(0, Math.min(y, stops[i][1]) - stops[i][0]); body.classList.toggle('deep', deep > 10 && f < 0.3); // tall section on a small screen: the name steps aside while it scrolls
+  t = i + f; if (stage) stage.inner = deep; const near = Math.round(t); root.style.setProperty('--t', calm ? near : t);
   if (body.dataset.at !== String(near) || !links[near].hasAttribute('aria-current')) { body.dataset.at = near; links.forEach((l, n) => (n === near ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); }
   if (!pinned()) return;
   ins.forEach((el, n) => {
