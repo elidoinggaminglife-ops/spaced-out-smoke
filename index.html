@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spaced Out Smoke and Vape</title>
+<meta name="claude:search" content="Website for Spaced Out Smoke and Vape, a smoke shop in Conway, South Carolina. Opens with a 21+ check and an animated rocket launch, then flies through four space-themed sections: home, Google reviews, about the shop, and a map with address and phone. Styled like a 1970s science fiction paperback.">
+<meta name="description" content="Smoke shop on Highway 544 in Conway, South Carolina. Glass, disposables, juice, coils and more. 21 and over.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04201d">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Modak&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked" data-at="0">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q">
+  <div class="ask">
+    <p class="mark">Spaced Out <span>Smoke &amp; Vape</span></p>
+    <h2 id="gate-q" tabindex="-1">Are you 21 or older?</h2>
+    <p id="gate-p">We sell tobacco and vapor products, so you have to be 21 to come aboard.</p>
+    <div class="row"><button class="btn hot" id="yes">Yes, launch</button><button class="btn" id="no">No, I’m not</button></div>
+  </div>
+</div>
+<button class="btn" id="skip" hidden>Skip the launch</button>
+
+<nav id="nav" aria-label="Main">
+  <i class="dot" aria-hidden="true"></i>
+  <a href="#home">Home</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#visit">Find us</a>
+</nav>
+
+<main id="main">
+  <section id="home"><div class="in">
+    <h1><span class="big">Spaced Out</span> <span class="sub">Smoke &amp; Vape</span></h1>
+    <p>Conway’s spaced-out smoke shop, down here on Highway 544. Glass, disposables, juice, coils and a crew that’s happy to help.</p>
+    <div class="row"><a class="btn hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=Spaced+Out+Smoke+and+Vape%2C+1500+SC-544%2C+Conway%2C+SC+29526">Get directions</a><a class="btn" href="tel:+18435910187">Call (843) 591-0187</a></div>
+  </div></section>
+
+  <section id="reviews"><div class="in">
+    <header>
+      <h2>Reviews from fellow travelers</h2>
+      <p id="score">Every one of these comes from Google.</p>
+      <div class="row"><a class="btn hot" id="all" href="https://www.google.com/maps/place/Spaced+Out+Smoke+and+Vape/@33.7764233,-79.0214854,17z/data=!4m8!3m7!1s0x89001396de3f7ad3:0x33460bb9b8d931bf!8m2!3d33.7764233!4d-79.0214854!9m1!1b1!16s%2Fg%2F11nwr6n17g">Read them on Google</a>
+      <span class="arrows"><button class="btn" id="prev" aria-label="Previous review">←</button><button class="btn" id="next" aria-label="Next review">→</button></span></div>
+    </header>
+    <ul id="covers" tabindex="0" aria-label="Google reviews"></ul>
+  </div></section>
+
+  <section id="about"><div class="in">
+    <div class="words">
+      <h2>Come in and look around</h2>
+      <p>Spaced Out is a big, bright shop in Conway, South Carolina. One wall is glass from the counter to the ceiling. Another is packed end to end with flavors.</p>
+      <p>Know what you want? You’ll be in and out. Not sure yet? Tell whoever’s at the counter what you like and they’ll help you pick.</p>
+      <p class="shelf">Glass, disposables, juice, coils, candles and storage jars.</p>
+    </div>
+    <figure class="port"><img src="images/shop.jpg" width="780" height="780" alt="Inside the shop: shelves of glass pieces along the wall, a lit counter, and displays of bottles and jars."></figure>
+  </div></section>
+
+  <section id="visit"><div class="in">
+    <h2>Land at 1500 Highway 544</h2>
+    <div class="map" id="map">
+      <div class="off"><b>Conway, South Carolina</b><span>The live Google map shows here on the shop’s own website.</span></div>
+      <iframe title="Google map showing Spaced Out Smoke and Vape" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6600!2d-79.0214854!3d33.7764233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89001396de3f7ad3%3A0x33460bb9b8d931bf!2sSpaced%20Out%20Smoke%20and%20Vape!5e0!3m2!1sen!2sus!4v1767000000000!5m2!1sen!2sus" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="facts">
+      <address>1500 SC-544<br>Conway, SC 29526<br><a href="tel:+18435910187">(843) 591-0187</a></address>
+      <p>Open every day from 9 AM.<br>Call for tonight’s closing time.</p>
+      <div class="row"><a class="btn hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=Spaced+Out+Smoke+and+Vape%2C+1500+SC-544%2C+Conway%2C+SC+29526">Get directions</a><a class="btn" href="https://www.facebook.com/spacedoutsmokeandvape/">Facebook</a></div>
+    </div>
+    <footer><p class="warn">WARNING: This product contains nicotine. Nicotine is an addictive chemical.</p><p>You must be 21 or older to buy. Bring your ID.</p></footer>
+  </div></section>
+</main>
+<noscript><style>#gate,#nav .dot{display:none}body.locked{overflow:auto}</style></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
